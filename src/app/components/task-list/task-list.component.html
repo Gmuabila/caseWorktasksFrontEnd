@@ -1,0 +1,83 @@
+<div class="page-header">
+  <h1>Case Tasks</h1>
+  <span class="task-count" *ngIf="!loading">{{ tasks.length }} task{{ tasks.length !== 1 ? 's' : '' }}</span>
+</div>
+
+<div class="alert alert-error" *ngIf="error">
+  {{ error }}
+  <button class="btn-close" (click)="error = null">&times;</button>
+</div>
+
+<div class="loading-spinner" *ngIf="loading">
+  <div class="spinner"></div>
+  <p>Loading tasks...</p>
+</div>
+
+<div class="empty-state" *ngIf="!loading && tasks.length === 0 && !error">
+  <div class="empty-icon">&#128197;</div>
+  <h2>No tasks yet</h2>
+  <p>Create your first task to get started.</p>
+  <a routerLink="/tasks/new" class="btn btn-primary">+ Create Task</a>
+</div>
+
+<div class="task-grid" *ngIf="!loading && tasks.length > 0">
+  <div class="task-card" *ngFor="let task of tasks">
+    <div class="task-card-header">
+      <span class="status-badge" [ngClass]="statusClass(task.status)">{{ task.status }}</span>
+      <div class="card-actions">
+        <button class="btn-icon btn-view" title="View details" (click)="viewTask(task.id)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+               viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+        <button
+          class="btn-icon btn-delete"
+          title="Delete task"
+          [disabled]="deletingId === task.id"
+          (click)="deleteTask(task)">
+          <span *ngIf="deletingId !== task.id">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/>
+              <path d="M14 11v6"/>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </span>
+          <span *ngIf="deletingId === task.id">...</span>
+        </button>
+      </div>
+    </div>
+
+    <h3 class="task-title">{{ task.title }}</h3>
+
+    <p class="task-description" *ngIf="task.description">{{ task.description }}</p>
+    <p class="task-description empty-desc" *ngIf="!task.description">No description</p>
+
+    <div class="task-footer">
+      <div class="due-date" *ngIf="task.due">
+        <span class="icon">&#128197;</span>
+        {{ task.due | date:'mediumDate' }}
+      </div>
+      <div class="due-date no-due" *ngIf="!task.due">No due date</div>
+
+      <div class="status-update">
+        <select
+          [ngModel]="task.status"
+          (ngModelChange)="onStatusChange(task, $event)"
+          [disabled]="updatingId === task.id"
+          class="status-select">
+          <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+        <span class="updating-indicator" *ngIf="updatingId === task.id">Saving...</span>
+      </div>
+    </div>
+  </div>
+</div>

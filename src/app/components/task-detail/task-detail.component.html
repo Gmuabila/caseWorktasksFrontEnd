@@ -1,0 +1,69 @@
+<div class="detail-page">
+  <div class="detail-header">
+    <button class="btn-back" routerLink="/tasks">&#8592; Back to tasks</button>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading task...</p>
+  </div>
+
+  <div class="alert alert-error" *ngIf="error">
+    {{ error }}
+    <button class="btn-close" (click)="error = null">&times;</button>
+  </div>
+
+  <div class="alert alert-success" *ngIf="successMessage">
+    &#10003; {{ successMessage }}
+  </div>
+
+  <ng-container *ngIf="!loading && task">
+    <div class="detail-card">
+      <div class="detail-top">
+        <div class="detail-title-row">
+          <span class="status-badge" [ngClass]="statusClass(task.status)">{{ task.status }}</span>
+          <span class="task-id">ID: {{ task.id }}</span>
+        </div>
+        <h1 class="task-title">{{ task.title }}</h1>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-section">
+          <h3>Description</h3>
+          <p *ngIf="task.description">{{ task.description }}</p>
+          <p class="empty-value" *ngIf="!task.description">No description provided.</p>
+        </div>
+
+        <div class="detail-section">
+          <h3>Due Date</h3>
+          <p *ngIf="task.due">{{ task.due | date:'longDate' }}</p>
+          <p class="empty-value" *ngIf="!task.due">No due date set.</p>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <div class="status-update-group">
+          <label>Update Status</label>
+          <div class="status-controls">
+            <select [(ngModel)]="selectedStatus" class="status-select" [disabled]="saving">
+              <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+            </select>
+            <button
+              class="btn btn-primary"
+              [disabled]="saving || selectedStatus === task.status"
+              (click)="updateStatus()">
+              {{ saving ? 'Saving...' : 'Save Status' }}
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="btn btn-danger"
+          [disabled]="deleting"
+          (click)="deleteTask()">
+          {{ deleting ? 'Deleting...' : 'Delete Task' }}
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</div>

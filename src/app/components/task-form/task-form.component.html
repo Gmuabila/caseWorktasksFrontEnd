@@ -1,0 +1,62 @@
+<div class="form-page">
+  <div class="form-header">
+    <button class="btn-back" routerLink="/tasks">&#8592; Back to tasks</button>
+    <h1>Create New Task</h1>
+  </div>
+
+  <div class="form-card">
+    <div class="alert alert-error" *ngIf="error">
+      {{ error }}
+      <button class="btn-close" (click)="error = null">&times;</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="title">Title <span class="required">*</span></label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Enter task title"
+          [class.is-invalid]="titleControl.invalid && titleControl.touched" />
+        <div class="validation-error" *ngIf="titleControl.invalid && titleControl.touched">
+          <span *ngIf="titleControl.errors?.required">Title is required.</span>
+          <span *ngIf="titleControl.errors?.minlength">Title must be at least 2 characters.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="4"
+          placeholder="Optional description..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="status">Status <span class="required">*</span></label>
+          <select id="status" formControlName="status">
+            <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="due">Due Date</label>
+          <input
+            id="due"
+            type="date"
+            formControlName="due" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" routerLink="/tasks">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving">
+          {{ saving ? 'Creating...' : 'Create Task' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="brand-icon">&#9635;</span>
+    WorkTasks
+  </div>
+  <div class="navbar-links">
+    <a routerLink="/tasks" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">All Tasks</a>
+    <a routerLink="/tasks/new" routerLinkActive="active" class="btn-new">+ New Task</a>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
